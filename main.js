@@ -45,8 +45,11 @@ ipcMain.handle('kanban-location',async(_event,op)=>{
 ipcMain.handle('kanban-restart-after-move',async()=>{
  if(!db) return {ok:false,error:'Datenbank nicht bereit'};
  // A fresh BrowserWindow clears stale modal/focus state after switching storage.
- for(const win of BrowserWindow.getAllWindows())win.destroy();
+ // Create the replacement before closing the old window, avoiding window-all-closed -> app.quit().
+ // Defer disposal so the IPC response can reach the initiating renderer.
+ const previous=BrowserWindow.getAllWindows();
  createWindow();
+ setTimeout(()=>{for(const win of previous){if(!win.isDestroyed())win.destroy()}},300);
  return {ok:true};
 });
 ipcMain.handle('kanban-backup',async(_event,op)=>{
