@@ -1,4 +1,9 @@
-const {app,BrowserWindow,shell}=require('electron');
-const path=require('path');
-function createWindow(){const win=new BrowserWindow({width:1350,height:850,webPreferences:{preload:path.join(__dirname,'preload.js'),nodeIntegration:false,contextIsolation:true,sandbox:true}});win.loadFile('index.html');win.webContents.setWindowOpenHandler(({url})=>{if(/^https?:\/\//i.test(url))shell.openExternal(url);return {action:'deny'}});}
-app.whenReady().then(createWindow);app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit()});
+const {app,BrowserWindow,ipcMain,shell,dialog}=require('electron');
+const path=require('node:path');const fs=require('node:fs');
+const {DatabaseSync}=require('node:sqlite');
+let db=null,dbError='';
+const base=path.dirname(process.execPath);
+function init(){try{const folder=path.join(base,'Data');fs.mkdirSync(folder,{recursive:true});const probe=path.join(folder,'.write-test');fs.writeFileSync(probe,'ok');fs.unlinkSync(probe);db=new DatabaseSync(path.join(folder,'kanban.db'));db.exec('PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');}catch(e){dbError=e.message;db=null}}
+ipcMain.on('kanban-db',(event,arg)=>{try{if(!db)throw Error(dbError||'Datenbank nicht verfügbar');let value=null;const key=String(arg.key||'');if(arg.op==='health'){event.returnValue={ok:true,value:true};return}if(!key||key.length>256)throw Error('Ungültiger Schlüssel');if(arg.op==='get')value=db.prepare('SELECT value FROM settings WHERE key=?').get(key)?.value??null;else if(arg.op==='set'){const text=String(arg.value);if(text.length>10_000_000)throw Error('Datensatz zu groß');db.prepare('INSERT INTO settings(key,value) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,text)}else if(arg.op==='remove')db.prepare('DELETE FROM settings WHERE key=?').run(key);else throw Error('Unbekannte Operation');event.returnValue={ok:true,value}}catch(e){event.returnValue={ok:false,error:e.message}}});
+function createWindow(){const win=new BrowserWindow({width:1350,height:850,webPreferences:{preload:path.join(__dirname,'preload.js'),nodeIntegration:false,contextIsolation:true,sandbox:true}});win.loadFile('index.html');win.webContents.setWindowOpenHandler(({url})=>{if(/^https?:\/\//i.test(url))shell.openExternal(url);return {action:'deny'}});if(!db)dialog.showErrorBox('SQLite-Fehler',dbError+'\nBitte den Ordner an einen beschreibbaren Ort verschieben.');}
+app.whenReady().then(()=>{init();createWindow()});app.on('window-all-closed',()=>{db?.close();app.quit()});

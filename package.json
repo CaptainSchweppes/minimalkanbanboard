@@ -1,11 +1,11 @@
 {
-  "name": "tim-kanban-desktop",
-  "version": "0.1.0",
+  "name": "tim-kanban-sqlite",
+  "version": "0.2.0",
   "private": true,
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win portable --publish never"
+    "dist": "electron-builder --win dir --publish never"
   },
   "devDependencies": {
     "electron": "^39.0.0",
@@ -21,7 +21,7 @@
     ],
     "win": {
       "target": [
-        "portable"
+        "dir"
       ]
     },
     "directories": {
