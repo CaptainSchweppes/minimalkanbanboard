@@ -1,11 +1,11 @@
-# Kanban v12 SQLite - erster Integrationstest
+# Kanban v12.1: SQLite Backups
 
-1. Vor dem Test JSON-Backup aus Version 11 exportieren.
-2. Diese Dateien in das Kanban-GitHub-Repository hochladen und bestehende gleichnamige Dateien ersetzen.
-3. Actions > Build Kanban SQLite > Run workflow.
-4. Artifact entpacken, EXE **aus dem vollständig entpackten Ordner** starten.
-5. `Data/kanban.db` wird neben der EXE angelegt. Neue Aufgabe erstellen, schließen, neu starten und Daten prüfen.
-
-Wichtig: Das ist **Phase 1** der SQLite-Migration. Das bisherige `localStorage`-Schlüsselschema wird in einer SQLite-Tabelle `settings` persistiert. Bestehende Browserdaten werden nicht automatisch übernommen. JSON-Backup-Import bleibt nutzbar. Automatische versionierte SQLite-Backups, alternative Speicherortwahl und native lokale Dateiverknüpfungen folgen. Beim fehlenden Schreibrecht wird eine Fehlermeldung angezeigt, kein stiller Wechsel zu Browserdaten.
-
-Hinweis: Node.js `node:sqlite` wird aus der mitgelieferten Electron-Laufzeit verwendet; kein natives npm-SQLite-Modul erforderlich. Ein echter Windows-Build muss in GitHub Actions getestet werden.
+- Beim ersten Start des Tages: konsistentes SQLite-Backup unter `Backups/kanban-daily-YYYY-MM-DD.db`.
+- Die letzten 30 Tagesbackups bleiben erhalten.
+- Im Menü: manuelles SQLite-Backup und Wiederherstellung mit Dateiauswahl.
+- Vor Wiederherstellung wird ein zusätzliches Sicherheitsbackup erzeugt.
+- Vor dem ersten Test den bisherigen Programmordner inklusive `Data/` vollständig kopieren.
+- Dateien im GitHub-Repository ersetzen und Workflow starten.
+- **Nicht** die bisherige `Data/kanban.db` löschen oder überschreiben.
+- SQLite-Backups sind getrennt von JSON-Backups.
+- Konfigurierbare Aufbewahrungsfrist und alternative Datenordner folgen später.
