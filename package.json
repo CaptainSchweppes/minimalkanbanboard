@@ -1,6 +1,6 @@
 {
   "name": "tim-kanban-sqlite",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "private": true,
   "main": "main.js",
   "scripts": {

@@ -1,7 +1,12 @@
-# Kanban v12.2.2: Stabiler Fensterwechsel
+# Kanban v12.3: Native Datei- und Ordnerverknüpfungen
 
-Behebt den Absturz beim Speicherortwechsel aus v12.2.1: Das neue Electron-Fenster wird zuerst geöffnet; erst danach wird das alte geschlossen. So löst der Wechsel nicht versehentlich das Beenden der Anwendung aus.
+Auf Basis der bestätigten v12.2.2. Im Aufgaben-Detailpanel öffnen lokale Datei- und Ordnerverknüpfungen nun mit der zugeordneten Windows-Anwendung bzw. dem Explorer. Fehlende Pfade oder falsche Typen erzeugen eine Fehlermeldung. Weblinks bleiben unverändert.
 
-Vor dem Test Data und Backups sichern. Im GitHub-Repository die sechs Dateien ersetzen, Build starten. Speicherort in einen neuen leeren Ordner wechseln; anschließend Titel und Beschreibung sofort bearbeiten und Neustart testen.
+## Test
+1. Data und Backups sichern. Projektdateien in GitHub ersetzen und Windows-Workflow ausführen.
+2. In einer Aufgabe eine vorhandene lokale Datei verknüpfen und Öffnen klicken.
+3. Einen vorhandenen Ordner verknüpfen und öffnen.
+4. Einen nicht vorhandenen Pfad testen: verständliche Fehlermeldung.
+5. HTTPS-Weblink öffnen; anschließend Speicherortwechsel und SQLite-Backup prüfen.
 
-Syntax geprüft; Windows-Laufzeittest steht aus.
+Es werden absolute Windows-Pfade erwartet. Unternehmensrichtlinien können das Öffnen bestimmter Dateitypen verhindern. Windows-Laufzeittest steht aus.

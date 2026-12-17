@@ -52,6 +52,19 @@ ipcMain.handle('kanban-restart-after-move',async()=>{
  setTimeout(()=>{for(const win of previous){if(!win.isDestroyed())win.destroy()}},300);
  return {ok:true};
 });
+ipcMain.handle('kanban-open-local',async(_event,link)=>{
+ try{
+  if(!link||!['file','folder'].includes(link.type)||typeof link.target!=='string')throw Error('Ungültige Verknüpfung');
+  const target=link.target.trim();
+  if(!target||target.length>4096||/[\x00-\x1f]/.test(target)||!path.win32.isAbsolute(target)||/^\\\\[.?]\\/.test(target))throw Error('Bitte einen absoluten Windows-Datei- oder Ordnerpfad angeben');
+  const stat=fs.statSync(target,{throwIfNoEntry:false});
+  if(!stat)throw Error('Datei oder Ordner nicht gefunden: '+target);
+  if(link.type==='file'&&!stat.isFile()||link.type==='folder'&&!stat.isDirectory())throw Error('Der Pfad hat nicht den ausgewählten Typ');
+  const error=await shell.openPath(target);
+  if(error)throw Error(error);
+  return {ok:true};
+ }catch(e){return {ok:false,error:e.message}}
+});
 ipcMain.handle('kanban-backup',async(_event,op)=>{
  try{if(!db)throw Error('Datenbank nicht verfügbar');if(op==='create')return {ok:true,path:await createBackup()};
  if(op==='restore'){
