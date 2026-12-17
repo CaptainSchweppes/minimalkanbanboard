@@ -42,6 +42,13 @@ ipcMain.handle('kanban-location',async(_event,op)=>{
  old.close();return {ok:true,path:dest,reload:true}
  }catch(e){if(staged){try{fs.unlinkSync(staged)}catch{}}return {ok:false,error:e.message}}
 });
+ipcMain.handle('kanban-restart-after-move',async()=>{
+ if(!db) return {ok:false,error:'Datenbank nicht bereit'};
+ // A fresh BrowserWindow clears stale modal/focus state after switching storage.
+ for(const win of BrowserWindow.getAllWindows())win.destroy();
+ createWindow();
+ return {ok:true};
+});
 ipcMain.handle('kanban-backup',async(_event,op)=>{
  try{if(!db)throw Error('Datenbank nicht verfügbar');if(op==='create')return {ok:true,path:await createBackup()};
  if(op==='restore'){
