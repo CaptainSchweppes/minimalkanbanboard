@@ -1,4 +1,4 @@
-name: Kanban-Windows-Unpacked
+name: Build Kanban SQLite
 on:
   workflow_dispatch:
 jobs:
@@ -10,8 +10,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npx electron-builder --win dir --publish never
+      - run: npm run dist
       - uses: actions/upload-artifact@v4
         with:
-          name: Kanban-Windows-Portable
+          name: Kanban-SQLite-Unpacked
           path: dist/win-unpacked/
