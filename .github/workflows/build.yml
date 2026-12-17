@@ -1,4 +1,4 @@
-name: Build portable Kanban
+name: Kanban-Windows-Unpacked
 on:
   workflow_dispatch:
 jobs:
@@ -10,8 +10,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npm run dist
+      - run: npx electron-builder --win dir --publish never
       - uses: actions/upload-artifact@v4
         with:
           name: Kanban-Windows-Portable
-          path: dist/*.exe
+          path: dist/win-unpacked/
