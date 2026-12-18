@@ -1,12 +1,10 @@
-# Kanban v12.3: Native Datei- und Ordnerverknüpfungen
+# Kanban v12.3.1
 
-Auf Basis der bestätigten v12.2.2. Im Aufgaben-Detailpanel öffnen lokale Datei- und Ordnerverknüpfungen nun mit der zugeordneten Windows-Anwendung bzw. dem Explorer. Fehlende Pfade oder falsche Typen erzeugen eine Fehlermeldung. Weblinks bleiben unverändert.
+- Windows-Datei- und Ordnerpfade mit umschließenden Anführungszeichen werden beim Hinzufügen, Bearbeiten und Öffnen akzeptiert.
+- Bearbeiten von Verknüpfungen über Inline-Felder im Detailpanel statt Browser-Popups.
+- Nach Übernehmen wird gespeichert; Abbrechen lässt Daten unverändert.
+- Weblinks, SQLite, Backups und Speicherortverwaltung bleiben erhalten.
 
-## Test
-1. Data und Backups sichern. Projektdateien in GitHub ersetzen und Windows-Workflow ausführen.
-2. In einer Aufgabe eine vorhandene lokale Datei verknüpfen und Öffnen klicken.
-3. Einen vorhandenen Ordner verknüpfen und öffnen.
-4. Einen nicht vorhandenen Pfad testen: verständliche Fehlermeldung.
-5. HTTPS-Weblink öffnen; anschließend Speicherortwechsel und SQLite-Backup prüfen.
+Vor Build und Test Data und Backups sichern. Projektdateien in GitHub aktualisieren, Workflow starten. Test: Pfad mit Anführungszeichen einfügen, öffnen, per Stift bearbeiten, speichern, neu starten.
 
-Es werden absolute Windows-Pfade erwartet. Unternehmensrichtlinien können das Öffnen bestimmter Dateitypen verhindern. Windows-Laufzeittest steht aus.
+JavaScript-Syntax geprüft; Windows-Laufzeittest steht aus.

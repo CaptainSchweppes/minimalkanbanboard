@@ -55,7 +55,7 @@ ipcMain.handle('kanban-restart-after-move',async()=>{
 ipcMain.handle('kanban-open-local',async(_event,link)=>{
  try{
   if(!link||!['file','folder'].includes(link.type)||typeof link.target!=='string')throw Error('Ungültige Verknüpfung');
-  const target=link.target.trim();
+  let target=link.target.trim();if(target.length>=2&&target.startsWith('\"')&&target.endsWith('\"'))target=target.slice(1,-1).trim();
   if(!target||target.length>4096||/[\x00-\x1f]/.test(target)||!path.win32.isAbsolute(target)||/^\\\\[.?]\\/.test(target))throw Error('Bitte einen absoluten Windows-Datei- oder Ordnerpfad angeben');
   const stat=fs.statSync(target,{throwIfNoEntry:false});
   if(!stat)throw Error('Datei oder Ordner nicht gefunden: '+target);
